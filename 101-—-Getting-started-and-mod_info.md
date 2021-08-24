@@ -1,3 +1,6 @@
+> *A working example of the tangible results of this tutorial can be found
+[here](../tree/master/101-mod).*
+
 The first thing any new mod needs is its own mod folder and `mod_info.lua` file.
 `.lua` files are just plaintext so you can create and edit them with any
 plaintext editor including Notepad. I would, however, recommend getting an

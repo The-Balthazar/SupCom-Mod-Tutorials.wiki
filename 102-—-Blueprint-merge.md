@@ -1,3 +1,6 @@
+> *A working example of the tangible results of this tutorial can be found
+[here](../tree/master/102-bp-merge-mod).*
+
 The very simplest form of functional mod is the blueprint merge.
 
 The primary purpose of the blueprint merge is to change selected values inside
@@ -57,8 +60,9 @@ working from the correct version. For
 [FAF](https://github.com/FAForever/fa/tree/deploy/fafdevelop/units) and
 [LOUD](https://github.com/LOUD-Project/Git-LOUD/tree/master/gamedata/units/units)
 these files can be located in their respective Github pages. For all other
-versions of the game, these files can be located inside `units.scd`. `.scd` is
-just a renamed `.zip` file, so either treat it as such, or rename it to that.
+versions of the game, these files can be located inside the gamedata folder,
+within the games directory, inside of `units.scd`. `.scd` is just a renamed
+`.zip` file, so either treat it as such, or rename a copy to that.
 
 ### Assembling your merge
 Look down the original for the values you want to change, and take note of what
@@ -73,9 +77,10 @@ multiple keys with the same name within a given table, the later will replace
 the former, so it's best to avoid that.
 
 One thing to be wary of is things like the `Categories` array; editing these can
-be problematic from a merge, and it if you wish to do so in the 'best practice'
-way, leave that for now. Otherwise just replace the whole array with your
-changed version.
+be problematic from a merge, and if you wish to do so in the 'best practice'
+way, that is covered in [103 § Closing with categories](103-—-Blueprints.lua-hook#Closing-with-categories),
+so wait until you get there, or just replace the whole array with your changed
+version.
 
 ## Aeon_Merge.bp
 The following is an example taken from BrewLAN:
