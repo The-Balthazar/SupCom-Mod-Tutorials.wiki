@@ -3,7 +3,7 @@
 > This section assumes you have one or more pre-existing LOC documents that you wish to convert into a master translation spreadsheet.
 
 Copy your primary LOC document into the first cell (A1) on a fresh *Google Sheets* sheet.
-You should end up with a key/value pair per cell. In B1 enter `=REGEXEXTRACT(A1,"^[^-]*=")`
+You should end up with a key/value pair per cell. In B1 enter `=REGEXEXTRACT(A1,"^[a-zA-Z_][a-zA-Z0-9_]*=")`
 and in C1 enter `=REGEXEXTRACT(A1,"=(.*$)")`. Select B1 and C1 and double click the
 box in the bottom right corner of the selection to propagate the formula to all cells.
 You should now have all the keys down B and all the values down C, complete with `=`
