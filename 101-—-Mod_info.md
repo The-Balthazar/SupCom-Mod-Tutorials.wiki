@@ -5,7 +5,11 @@ The first thing any new mod needs is its own mod folder and `mod_info.lua` file.
 `.lua` files are just plaintext so you can create and edit them with any
 plaintext editor including Notepad. I would, however, recommend getting an
 editor with syntax highlighting if you don't have one already; It will make
-things easier in the long run. I personally recommend [Atom](https://atom.io/).
+things easier in the long run. I personally recommend [Pulsar](https://pulsar-edit.dev/download/).
+
+## Tools used
+* Any plaintext editor: [Pulsar](https://pulsar-edit.dev/download/), [Notepad++](https://notepad-plus-plus.org/), [VSCode](https://code.visualstudio.com/), Notepad.
+* Any UID generator: [UUIDGenerator.net](https://www.uuidgenerator.net/), [Kinde.com](https://www.kinde.com/tools/online-uuid-generator/). [GUIDGenerator.com](https://www.guidgenerator.com/), [FusionAuth.io](https://fusionauth.io/docs/dev-tools/uuid-generator).
 
 ## mod_info.lua
 The bare minimum that a mod info file needs is as follows:
@@ -32,11 +36,12 @@ outline them all:
 
 * `name`: A string representing the name of the mod. Good conventions, and also
 FAF vault rules, say to not include any versioning in the name string.
-* `uid`: A unique string identifier. Actual specifics are unimportant, since the
-game only uses it for string comparisons, however don't copy paste `uid`'s from
-other mods, and change the `uid` whenever you publish a new version of your mod.
-This change can be as trivial as having the version number at the end of the it.
-You can generate them fresh [here](https://www.uuidgenerator.net/).
+* `uid`: A unique string identifier that the game uses for differentiating mods.
+You can find generators linked above, however the actual specifics are
+unimportant as long as long as they are unique between each mod and each version
+of a given mod. This means don't copy paste a UID from another mod and update
+the UID whenever you publish a new version of a mod. This change can be as
+trivial as including the version number in the UID, or a fresh new generation.
 * `version`: The version of the mod. The game doesn't care if this is a string
 or number or whatever, however the FAF vault requires it to be an integer, and
 requires newer uploaded versions to be greater. Sorry if you're a fan of
@@ -66,7 +71,7 @@ some other external mod index.
 There are basically no good reasons to do this.
 * `ui_only`: When set to `true`, the game will ignore any aspects of the mod
 that would make changes to the game simulation.
-* `conflicts`: An array of `uid` strings of other mods that this mod is known to
+* `conflicts`: An array of UID strings of other mods that this mod is known to
 be incompatible with; for preventing them from being loaded together. For
 example:
 ```lua
@@ -74,15 +79,15 @@ conflicts = {
     "0e6ac7fe-5c74-4e4c-802a-b452a8f10bc8",
 }
 ```
-* `requires`: An array of `uid` strings of other mods that this mod requires to
-run. Will cause the game to enforce that mods with those `uid`'s be enabled
-before allowing this mod to be activated. It is recommended to combine it with
+* `requires`: An array of UID strings of other mods that this mod requires to
+run. Will cause the game to enforce that mods with those UID's be enabled before
+allowing this mod to be activated. It is recommended to combine it with
 `requiresNames` unless the required mods will always be packaged with this mod.
 Personally I leave this unpopulated and mention requirements in the descriptions
 so that if that mod updates, players can use the updated version of that mod
 without this mod being updated first to reference the new mod. Assuming that
 actually works.
-* `requiresNames`: A table keyed with `uid`'s with mod-name values so that the
+* `requiresNames`: A table keyed with UID's with mod-name values so that the
 missing requirement dialogue gives a human readable error instead of a random
 string. For example:
 ```lua
@@ -90,5 +95,5 @@ requiresNames = {
     ["0e6ac7fe-5c74-4e4c-802a-b452a8f10bc8"] = "Basic Mod",
 }
 ```
-* `before`: An array of `uid` strings. Controls mod load order.
-* `after`: An array of `uid` strings. Controls mod load order.
+* `before`: An array of UID strings. Controls mod load order.
+* `after`: An array of UID strings. Controls mod load order.
